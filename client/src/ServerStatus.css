@@ -1,0 +1,457 @@
+.ourcall-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.connection-panel.room-toolbar {
+  width: calc(100% - 56px);
+  max-width: 1624px;
+  margin: 18px auto 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 16px;
+  background: rgba(19, 22, 32, 0.88);
+  color: #f3f4fa;
+  text-align: left;
+}
+
+.room-toolbar-main {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+.server-status {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  color: #d8b66b;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.server-status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e5b95e;
+  box-shadow: 0 0 0 4px rgba(229, 185, 94, 0.08);
+}
+
+.server-status.connected {
+  color: #83dcb6;
+}
+
+.server-status.connected .server-status-dot {
+  background: #5bd6a2;
+  box-shadow: 0 0 0 4px rgba(91, 214, 162, 0.08);
+}
+
+.server-status.disconnected {
+  color: #f29aa5;
+}
+
+.server-status.disconnected .server-status-dot {
+  background: #ef596b;
+  box-shadow: 0 0 0 4px rgba(239, 89, 107, 0.08);
+}
+
+.room-lobby-controls,
+.room-session-controls {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+}
+
+.room-lobby-intro {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.room-toolbar-title {
+  display: block;
+  color: #e9eaf4;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.room-toolbar-description {
+  display: block;
+  color: #9298ae;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.room-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 7px;
+  min-height: 38px;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #222637;
+  color: #f3f4fa;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.room-toolbar button:hover:not(:disabled) {
+  background: #2c3146;
+  transform: translateY(-1px);
+}
+
+.room-toolbar button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.room-toolbar button:focus-visible {
+  outline: 2px solid #b6a7ff;
+  outline-offset: 3px;
+}
+
+.room-toolbar button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.room-toolbar button svg {
+  flex-shrink: 0;
+}
+
+.room-toolbar .room-create-button {
+  border-color: rgba(182, 167, 255, 0.2);
+  background: linear-gradient(135deg, #8970ed, #7258d3);
+  color: #ffffff;
+  box-shadow: 0 3px 12px rgba(114, 88, 211, 0.15);
+}
+
+.room-toolbar .room-create-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #967ff4, #8066df);
+}
+
+.room-toolbar-divider {
+  color: #6f768d;
+  font-size: 11px;
+}
+
+.room-form {
+  width: min(300px, 100%);
+  margin: 0;
+}
+
+.room-form-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.room-form input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: #0e111a;
+  color: #ece8ff;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.room-form input::placeholder {
+  color: #71788f;
+  letter-spacing: normal;
+}
+
+.room-form input:focus-visible {
+  outline: none;
+  border-color: #9b87ff;
+  box-shadow: 0 0 0 3px rgba(155, 135, 255, 0.12);
+}
+
+.room-form input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.room-toolbar .room-join-button {
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+.room-presence {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 11px;
+  min-width: 0;
+}
+
+.room-presence-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(155, 135, 255, 0.1);
+  color: #b6a7ff;
+}
+
+.room-presence.is-full .room-presence-icon {
+  background: rgba(91, 214, 162, 0.1);
+  color: #83dcb6;
+}
+
+.room-presence-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.room-participant-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 38px;
+  margin-left: 4px;
+  padding: 5px 8px;
+  border: 1px solid rgba(155, 135, 255, 0.15);
+  border-radius: 8px;
+  background: rgba(155, 135, 255, 0.06);
+  color: #b6a7ff;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.is-full .room-participant-count {
+  border-color: rgba(91, 214, 162, 0.16);
+  background: rgba(91, 214, 162, 0.06);
+  color: #83dcb6;
+}
+
+.room-toolbar .room-leave-button {
+  border-color: rgba(239, 89, 107, 0.12);
+  background: rgba(239, 89, 107, 0.07);
+  color: #f29aa5;
+}
+
+.room-toolbar .room-leave-button:hover:not(:disabled) {
+  border-color: rgba(239, 89, 107, 0.25);
+  background: rgba(239, 89, 107, 0.14);
+}
+
+.room-busy-message {
+  margin: 10px 0 0;
+  color: #b6a7ff;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.connection-panel .room-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(239, 89, 107, 0.14);
+  border-radius: 10px;
+  background: rgba(239, 89, 107, 0.07);
+  color: #f3a4ae;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.room-toolbar .room-error-dismiss {
+  width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #f3a4ae;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.room-toolbar .room-error-dismiss:hover:not(:disabled) {
+  background: rgba(239, 89, 107, 0.12);
+}
+
+@media (max-width: 1200px) {
+  .connection-panel.room-toolbar {
+    width: calc(100% - 40px);
+    margin-top: 14px;
+  }
+
+  .room-toolbar-main {
+    gap: 16px;
+  }
+
+  .room-lobby-intro {
+    display: none;
+  }
+
+  .room-lobby-controls {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 700px) {
+  .room-toolbar-main {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .is-lobby .room-lobby-controls {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .room-form {
+    flex: 1;
+    width: auto;
+  }
+
+  .room-presence-text .room-toolbar-description {
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  .connection-panel.room-toolbar {
+    width: calc(100% - 24px);
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 13px;
+  }
+
+  .server-status {
+    font-size: 10px;
+  }
+
+  .room-toolbar-main {
+    gap: 10px;
+  }
+
+  .room-lobby-controls {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .room-toolbar .room-create-button {
+    min-height: 36px;
+    font-size: 11px;
+  }
+
+  .room-toolbar-divider {
+    font-size: 10px;
+  }
+
+  .room-form {
+    flex-basis: 100%;
+  }
+
+  .room-form input {
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .room-form-row .room-join-button {
+    min-height: 40px;
+  }
+
+  .room-session-controls {
+    flex-basis: 100%;
+    gap: 8px;
+  }
+
+  .room-presence {
+    gap: 8px;
+  }
+
+  .room-presence-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .room-toolbar-title {
+    font-size: 11px;
+  }
+
+  .room-toolbar-description {
+    font-size: 10px;
+  }
+
+  .room-participant-count {
+    min-width: 32px;
+    margin-left: 0;
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+
+  .room-toolbar .room-leave-button {
+    min-height: 34px;
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .room-toolbar .room-leave-button svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .room-presence-icon {
+    display: none;
+  }
+
+  .room-toolbar .room-leave-button {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-toolbar button,
+  .room-form input {
+    transition: none;
+  }
+
+  .room-toolbar button:hover:not(:disabled) {
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  .room-session-controls { flex-wrap: wrap; }
+  .room-session-controls .room-presence { flex-basis: 100%; }
+}

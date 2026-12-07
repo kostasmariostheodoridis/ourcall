@@ -1,0 +1,371 @@
+/* OurCall workspace: a compact shell with progressive disclosure. */
+:root{--surface:#141722;--surface-raised:#1b1f2e;--line:#ffffff14;--accent:#a78bfa;--text-muted:#a5abc1}
+button,input,select,textarea{font:inherit}button{transition:background .15s,border-color .15s,box-shadow .15s}button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{cursor:not-allowed}button:not(:disabled):hover{border-color:#a78bfa80} [hidden]{display:none!important}
+.signed-in-shell{width:min(1280px,calc(100% - 40px));margin:0 auto 24px;padding:0}.signed-in-shell .account-bar{padding:14px 0;margin:0;border:0;border-bottom:1px solid var(--line);background:transparent;align-items:center;gap:16px}.account-identity{min-width:0;gap:10px}.account-identity strong{font-size:15px}.account-identity span{font-size:12px}.account-avatar{width:40px;height:40px;flex-shrink:0}.account-menu{position:relative;margin-left:auto}.account-menu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600}.account-menu>summary::-webkit-details-marker{display:none}.account-menu[open]>summary{border-color:#a78bfa66}.account-menu .account-actions{position:absolute;right:0;top:calc(100% + 8px);display:grid;width:220px;padding:8px;gap:4px;background:#1b1f2e;border:1px solid #ffffff26;border-radius:14px;box-shadow:0 18px 55px #0008;z-index:40}.account-menu .account-logout{width:100%;padding:12px;text-align:left;border:0;background:transparent;font-size:13px;border-radius:9px}.account-menu .account-logout:hover{background:#a78bfa18}.compact-reminder{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;margin:10px 0;font-size:12px;background:#a78bfa08;border:1px solid var(--line);border-radius:10px}.compact-reminder .account-logout{font-size:12px;padding:6px 10px}.account-notice,.account-error,.social-notice{font-size:13px;padding:10px 14px;margin:8px 0}
+.signed-in-shell .workspace-navigation{display:flex;width:fit-content;max-width:100%;gap:5px;margin:16px 0;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:15px}.workspace-navigation button{padding:11px 24px;min-height:44px;border:0;border-radius:11px;font-size:14px;color:var(--text-muted);background:transparent;display:flex;align-items:center;justify-content:center;gap:7px}.workspace-navigation button.is-active{background:#a78bfa26;color:#eee8ff;box-shadow:inset 0 0 0 1px #a78bfa30}.social-badge{font-size:11px;min-width:20px;padding:2px 5px}
+.ourcall-shell{width:100%;margin:0}.ourcall-shell .room-toolbar{margin:0 0 10px;padding:12px 16px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.room-toolbar-main{gap:14px}.room-toolbar .server-status{font-size:12px;white-space:nowrap}.room-toolbar .room-lobby-controls{gap:10px}.room-toolbar .room-lobby-intro{display:none}.room-toolbar .room-toolbar-divider{display:none}.room-toolbar .room-create-button,.room-toolbar .room-join-button,.room-toolbar .room-leave-button{min-height:44px;padding:10px 16px;border-radius:11px;font-size:13px}.room-toolbar .room-form{margin:0;min-width:0;flex:1}.room-toolbar .room-form-row{gap:8px}.room-toolbar input{min-height:44px;padding:10px 12px;font-size:13px;border-radius:11px}.room-toolbar .room-toolbar-title{font-size:14px}.room-toolbar .room-toolbar-description{font-size:12px}.room-toolbar .room-presence{gap:10px}.room-toolbar .room-presence-icon{width:34px;height:34px}.saved-rooms-toggle{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:11px 16px;margin:0 0 10px;background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--text-muted);font-size:13px;cursor:pointer}.saved-rooms-toggle>span:last-child{margin-left:auto;font-size:18px}.saved-rooms-toggle[aria-expanded=true]{color:#eae4ff;background:#a78bfa0d;border-color:#a78bfa44}.saved-rooms{margin:0 0 14px;padding:16px;border-radius:15px}.saved-rooms>summary{font-size:15px}.saved-rooms form{gap:12px}.saved-room-grid article{border-radius:12px}.saved-rooms input,.saved-rooms select{font-size:14px}.saved-rooms p{font-size:12px;line-height:1.6}
+.cinema-call.call-app{width:100%;max-width:none;margin:0;padding:16px;gap:10px;background:linear-gradient(160deg,#151823,#10131c);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 48px #0002}.cinema-call .call-header{gap:10px;padding:0 0 6px;min-height:36px}.cinema-call .brand-mark{width:32px;height:32px;font-size:17px;border-radius:10px}.cinema-call .brand-lockup{gap:9px}.cinema-call .brand-lockup h1{font-size:18px}.cinema-call .brand-lockup p{display:none}.cinema-call .call-header-meta{gap:8px}.cinema-call .call-expand-button,.cinema-call .room-code-chip{padding:7px 10px;font-size:12px;border-radius:9px}.cinema-call .call-state-chip{font-size:11px;padding:6px 9px}.cinema-call .call-workspace{height:clamp(400px,61dvh,760px);min-height:320px;position:relative}.cinema-call .call-stage{border-radius:15px;min-height:0;background:radial-gradient(ellipse at 25% 0%,#34305566,transparent 70%),#0d1019}.cinema-call .stage-welcome{padding:32px;max-width:500px}.cinema-call .stage-welcome h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.04em;line-height:1.14}.cinema-call .stage-welcome p{font-size:14px;line-height:1.6;max-width:320px}.cinema-call .stage-welcome .eyebrow{font-size:10px;letter-spacing:.22em}.cinema-call .call-dock{position:relative;bottom:auto;padding:10px;margin:0;border-radius:14px;background:#1b1f2e;box-shadow:none;min-height:64px}.cinema-call .call-controls{gap:8px;justify-content:center}.cinema-call .control-button{width:62px;min-height:52px;border-radius:11px}.cinema-call .control-label{font-size:10px}.cinema-call .start-call-button{min-height:50px;padding:12px 28px;border-radius:12px;font-size:14px}.cinema-call .call-audio-settings{background:#0d101880;border:1px solid var(--line);border-radius:11px;padding:10px 12px}.cinema-call .call-audio-settings summary{font-size:12px;min-height:22px}.cinema-call .view-options{font-size:12px;color:var(--text-muted);align-self:flex-start}.view-options>summary{padding:6px 2px;cursor:pointer}.cinema-call .call-view-picker{padding:8px 0;gap:6px}.cinema-call .call-view-picker button{border-radius:8px;font-size:12px;min-height:34px}.connection-health{font-size:11px;margin:0;padding:4px 8px;color:var(--text-muted)}
+.activity-toolbar{display:flex;align-items:center;gap:8px;padding:0;margin:0}.activity-toolbar button{display:flex;align-items:center;gap:8px;min-height:42px;padding:9px 18px;border:1px solid #ffffff20;border-radius:12px;background:var(--surface-raised);color:#eee8ff;font-size:13px;font-weight:600;cursor:pointer}.activity-toolbar button>span:first-child{color:#bba4ff;font-size:20px;line-height:1}.activity-toolbar button[aria-expanded=true]{background:#a78bfa24;border-color:#a78bfa77}.activity-hint{margin-left:auto;color:var(--text-muted);font-size:11px}.activity-count{font-size:10px;background:#a78bfa22;padding:2px 6px;border-radius:8px}.watch-manager{padding:16px;background:#1a1e2b;border-radius:15px;border:1px solid #a78bfa30}.tool-panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.tool-panel-heading h2{font-size:15px;margin:0}.tool-panel-heading button{min-width:36px;min-height:36px;border-radius:9px;font-size:20px}.watch-manager form{margin:0;gap:8px}.watch-manager input{min-height:44px;font-size:13px}.watch-manager button{min-height:36px;border-radius:9px}.watch-manager p{font-size:12px;line-height:1.5}.watch-manager form button{min-height:44px;background:#7d5ddd;color:white}.music-queue{max-height:240px;overflow:auto}.music-queue li{padding:10px;border-radius:10px}.music-song strong{font-size:13px}.music-footer{gap:8px;flex-wrap:wrap}.watch-manager a{color:#c4b4ff}
+.install-app{width:min(1280px,calc(100% - 40px));margin:8px auto 0}.install-app-row{padding:6px 10px;border-radius:11px;background:#151522;border-color:var(--line);font-size:12px;min-height:40px}.install-app-row img{width:24px;height:24px}.install-app-row small{display:none}.install-app-row button{font-size:11px;padding:6px 10px;background:transparent;color:#c9b7ff;border-color:#a78bfa44}.install-app-update{border-radius:12px}
+@media(min-width:1000px){.ourcall-shell #workspace-calls{position:relative}.room-toolbar-main{display:flex;align-items:center}.room-toolbar .room-lobby-controls{display:flex;flex:1;align-items:center}.room-toolbar .room-session-controls{flex:1}.room-toolbar .room-presence{flex:1}.room-toolbar .room-form{max-width:360px}.friends-panel,.private-chat{border-radius:20px}}
+@media(max-width:700px){.signed-in-shell{width:calc(100% - 20px);margin-bottom:12px}.install-app{width:calc(100% - 20px)}.signed-in-shell .account-bar{padding:10px 0}.account-avatar{width:34px;height:34px}.account-identity strong{font-size:13px}.account-identity span{font-size:11px}.account-menu>summary{padding:8px 10px;font-size:12px}.signed-in-shell .workspace-navigation{width:100%;margin:10px 0;gap:4px}.workspace-navigation button{flex:1;min-width:0;padding:9px 7px;font-size:13px}.compact-reminder{font-size:11px;gap:8px;padding:6px 10px;margin:8px 0}.compact-reminder .account-logout{white-space:nowrap}.room-toolbar .room-toolbar-main{flex-direction:column;align-items:stretch;gap:8px}.room-toolbar .server-status{font-size:11px}.room-toolbar .room-lobby-controls{display:flex;flex-wrap:wrap;gap:8px}.room-toolbar .room-create-button{flex:1;white-space:nowrap}.room-toolbar .room-form{flex:1 1 200px;width:auto}.room-toolbar .room-form-row{gap:6px}.ourcall-shell .room-toolbar{padding:10px}.room-toolbar .room-presence{flex-basis:100%}.room-toolbar .room-toolbar-description{font-size:11px}.room-toolbar .room-session-controls{gap:8px;flex-wrap:wrap}.room-toolbar .room-session-controls .room-create-button{flex:none}.saved-rooms-toggle{padding:8px 12px;min-height:40px;font-size:12px}.cinema-call.call-app{padding:10px;border-radius:16px;gap:8px}.cinema-call .call-header{flex-wrap:nowrap;align-items:center}.cinema-call .brand-lockup h1{font-size:15px}.cinema-call .brand-mark{display:none}.cinema-call .call-header-meta{justify-content:flex-end;gap:5px;flex-wrap:wrap}.cinema-call .call-expand-button{font-size:10px;padding:6px 8px}.cinema-call .call-state-chip{max-width:145px;font-size:10px;padding:4px 6px}.activity-toolbar button{min-height:40px;padding:8px 18px;font-size:12px;flex:1;justify-content:center}.activity-hint{display:none}.cinema-call .call-workspace{height:52dvh;min-height:300px}.cinema-call .stage-welcome{padding:20px 32% 20px 20px}.cinema-call .stage-welcome h2{font-size:23px}.cinema-call .stage-welcome p{font-size:12px}.cinema-call .call-stage>.camera-panel,.cinema-call .call-stage .remote-call .camera-panel{height:100px}.cinema-call .local-participant{--preview-height:100px}.cinema-call .call-dock{padding:8px;min-height:62px}.cinema-call .call-controls{gap:5px;width:100%;flex-wrap:wrap}.cinema-call .control-button{width:48px;min-height:48px;padding:5px}.cinema-call .start-call-button{flex:1;min-height:48px;padding:10px 16px;font-size:14px}.cinema-call .control-label{font-size:9px}.watch-manager{padding:12px}.watch-manager form{display:grid;grid-template-columns:1fr}.watch-manager input{width:100%;min-width:0;font-size:16px}.saved-rooms input,.saved-rooms select,.room-toolbar input{font-size:16px}.watch-manager form button{width:100%}.cinema-call .call-stage.focus-watch{min-height:440px}.cinema-call:has(.focus-watch) .call-workspace{min-height:440px}.saved-room-grid{grid-template-columns:1fr}.account-menu .account-actions{max-width:calc(100vw - 30px)}}
+@media(max-height:550px) and (orientation:landscape){.cinema-call .call-workspace{height:65dvh;min-height:220px}.cinema-call .call-header-meta{flex-wrap:nowrap}.cinema-call .call-dock{padding:6px}.cinema-call .call-controls{flex-wrap:nowrap}}
+.cinema-call.is-expanded,.cinema-call:fullscreen{border-radius:0;padding:12px}.cinema-call.is-expanded .call-workspace,.cinema-call:fullscreen .call-workspace{flex:1;min-height:250px;height:65dvh}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+.saved-rooms>h2{font-size:15px;margin:0 0 12px}.signed-in-shell .account-avatar{width:36px;height:36px;font-size:17px;border-radius:12px}.account-identity>div{overflow:hidden}.account-identity strong,.account-identity span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.music-manager .music-actions button{min-width:36px}.cinema-call .call-stage .preview-placeholder h2{overflow-wrap:anywhere}
+.preferences-card,.history-card,.device-check-panel{margin:12px 0;padding:18px;border:1px solid #a78bfa30;border-radius:16px;background:#171b28}.preferences-card h2,.history-card h2,.device-check-panel h2{font-size:17px;margin:0 0 12px}.preferences-card form{display:flex;flex-wrap:wrap;align-items:end;gap:12px}.preferences-card label,.device-check-panel label{display:grid;gap:6px;font-size:13px;flex:1 1 180px}.preferences-card select,.device-check-panel select{width:100%;padding:10px;border:1px solid #fff2;border-radius:10px;color:#eee;background:#10131c;min-height:44px}.preferences-card .preference-check{display:flex;align-items:center;flex-basis:220px;min-height:40px}.preference-check input{width:18px;height:18px;accent-color:#a78bfa}.preferences-card p,.history-card small,.device-check-panel p{color:#afb5cb;font-size:12px;line-height:1.6}.preference-actions{display:flex;flex-wrap:wrap;gap:8px}.preferences-card button,.history-card button,.device-check button,.device-check-panel button,.history-toggle{min-height:40px;padding:9px 13px;border:1px solid #a78bfa40;border-radius:10px;background:#29233e;color:#eee6ff;font-size:12px;cursor:pointer}.device-check-panel{display:flex;flex-wrap:wrap;gap:12px}.device-check-panel h2,.device-check-panel>p,.device-check-panel .preference-actions{flex-basis:100%}.device-check-panel video{width:100%;max-height:240px;object-fit:contain;background:#05070c;border-radius:12px}.device-check-panel meter{width:100%;min-height:20px}.device-check>button,.history-toggle{background:#1b1f2e}.history-toggle{margin:0 0 8px}.history-card ol{list-style:none;padding:0;max-height:360px;overflow:auto}.history-card li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12}.history-card li>div{display:grid;gap:4px;flex:1;min-width:0}.history-card li span,.history-card time{font-size:12px;color:#afb5cb}.history-card li strong{overflow-wrap:anywhere}.message-tools{position:relative;font-size:12px}.message-tools>button{border:0;background:transparent;color:#aaa;padding:8px;min-width:36px}.message-action-panel{background:#202638;border:1px solid #fff2;border-radius:12px;padding:10px;max-width:290px}.message-action-panel p{font-size:12px}.message-action-panel button,.message-edit button,.message-reactions button{border:1px solid #ffffff26;background:#30364c;color:white;border-radius:8px;padding:7px 10px;margin:3px;font-size:12px;min-height:34px}.message-edit textarea{width:100%;min-height:70px;padding:10px;border-radius:8px;background:#101421;color:white;font-size:16px}.message-reactions{display:flex;flex-wrap:wrap;margin:6px 0}.message-reactions button[aria-pressed=true],.reaction-picker button[aria-pressed=true]{background:#6a50a1;border-color:#b5a0ed}.reaction-picker{display:flex;flex-wrap:wrap}.reaction-picker button{font-size:19px;padding:5px 8px}.message-edited{font-size:10px;color:#c8bddf}.deleted-message{font-style:italic;color:#aaa}.typing-indicator{font-size:12px;color:#bda6ff;padding:0 16px;min-height:20px}.dnd-status{color:#b4a2db;font-size:12px;margin:8px 0}.private-message{flex-wrap:wrap}.private-message-bubble{min-width:0;overflow-wrap:anywhere}.message-action-panel{overflow-wrap:anywhere}
+html[data-text-size=large] .signed-in-shell p,html[data-text-size=large] .private-message-bubble>p{font-size:18px;line-height:1.6}html[data-text-size=large] .signed-in-shell button,html[data-text-size=large] .signed-in-shell label,html[data-text-size=large] .signed-in-shell input,html[data-text-size=large] .signed-in-shell select{font-size:16px}html[data-text-size=large] .private-person-copy span,html[data-text-size=large] .private-receipt{font-size:14px}html[data-text-size=large] .cinema-call .control-label{font-size:11px}
+@media(max-width:700px){.preferences-card,.history-card,.device-check-panel{padding:12px}.preferences-card select,.device-check-panel select{font-size:16px}.history-card li{gap:8px;flex-wrap:wrap}.history-card li button{margin-left:auto}.message-action-panel{max-width:calc(100vw - 70px)}.private-message-bubble{max-width:100%}.preferences-card form>button{width:100%}.device-check-panel .preference-actions button{flex:1 1 45%}}
+
+/* Compact lobby; live calls and explicitly expanded stages keep their size. */
+.cinema-call .call-stage .stage-welcome {
+  box-sizing: border-box;
+  max-width: none;
+  width: 100%;
+  padding: 24px clamp(130px, 26%, 250px) 24px 28px;
+  overflow-wrap: normal;
+}
+.cinema-call .call-stage .stage-welcome > * { flex-shrink: 0; }
+.cinema-call .call-stage .stage-welcome h2 { margin: 12px 0; }
+.cinema-call .call-stage .stage-welcome p { width: 100%; max-width: 420px; }
+.cinema-call .call-stage .stage-welcome .welcome-note { margin-top: 16px; }
+.cinema-call:not(.is-expanded):not(:fullscreen):has(.call-stage.focus-welcome) .call-workspace {
+  height: clamp(240px, 34dvh, 320px);
+  min-height: 240px;
+}
+.cinema-call:not(.is-expanded):not(:fullscreen) .call-stage.focus-welcome .stage-welcome h2 {
+  font-size: clamp(24px, 2.5vw, 30px);
+}
+@media (max-width: 700px) {
+  .cinema-call .call-stage .stage-welcome { padding: 18px 120px 18px 18px; }
+  .cinema-call .call-stage .stage-welcome .eyebrow { font-size: 9px; letter-spacing: .14em; }
+  .cinema-call .call-stage .stage-welcome h2 { font-size: 23px; }
+  .cinema-call .call-stage .stage-welcome p { font-size: 12px; }
+  .cinema-call:not(.is-expanded):not(:fullscreen):has(.call-stage.focus-welcome) .call-workspace {
+    height: 280px;
+    min-height: 280px;
+  }
+}
+@media (max-width: 420px) {
+  .cinema-call .call-stage.focus-welcome > .local-participant { width: 86px; --preview-width: 86px; }
+  .cinema-call .call-stage .stage-welcome { padding-right: 104px; }
+  .cinema-call:not(.is-expanded):not(:fullscreen) .call-stage.focus-welcome .stage-welcome h2 { font-size: 22px; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .cinema-call:not(.is-expanded):not(:fullscreen):has(.call-stage.focus-welcome) .call-workspace {
+    height: 220px;
+    min-height: 220px;
+  }
+  .cinema-call .call-stage .stage-welcome { padding-top: 14px; padding-bottom: 14px; }
+  .cinema-call .call-stage.focus-welcome .stage-welcome .eyebrow { display: none; }
+}
+
+/* Mobile browser layout: keep every workspace destination visible. */
+.signed-in-shell .workspace-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 8px;
+}
+.signed-in-shell .workspace-navigation > button {
+  flex: 0 1 auto;
+  min-width: 100px;
+  min-height: 48px;
+  padding: 12px 16px;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.signed-in-shell .workspace-navigation .social-badge {
+  flex-shrink: 0;
+  max-width: 4em;
+  overflow: hidden;
+}
+@media (max-width: 700px) {
+  .signed-in-shell .workspace-navigation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px;
+    margin: 12px 0;
+    width: 100%;
+  }
+  .signed-in-shell .workspace-navigation > button {
+    min-width: 0;
+    min-height: 52px;
+    padding: 10px 6px;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #ffffff12;
+    background: #ffffff04;
+    border-radius: 10px;
+  }
+  .signed-in-shell .workspace-navigation > button:last-child {
+    grid-column: span 2;
+  }
+  .signed-in-shell .workspace-navigation > button.is-active {
+    background: #a78bfa26;
+    border-color: #a78bfa70;
+    color: #f4efff;
+  }
+  .signed-in-shell .workspace-navigation > button:focus-visible {
+    outline: 2px solid #c3adff;
+    outline-offset: 1px;
+  }
+  .signed-in-shell input:not([type=range]):not([type=checkbox]):not([type=radio]),
+  .signed-in-shell textarea, .signed-in-shell select {
+    font-size: 16px;
+    max-width: 100%;
+  }
+  .signed-in-shell .account-bar { flex-wrap: wrap; gap: 10px; }
+  .signed-in-shell .account-identity { flex: 1 1 160px; }
+  .signed-in-shell .account-identity strong,
+  .signed-in-shell .account-identity span { overflow-wrap: anywhere; }
+  .signed-in-shell .account-menu { flex-shrink: 0; }
+  .signed-in-shell .account-menu > summary { min-height: 44px; display: flex; align-items: center; }
+  .signed-in-shell .account-menu .account-actions {
+    width: min(310px, calc(100vw - 32px));
+    max-height: 70vh;
+    max-height: 70svh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .signed-in-shell .room-session-controls { align-items: stretch; }
+  .signed-in-shell .room-session-controls > button,
+  .signed-in-shell .room-session-controls .room-create-button,
+  .signed-in-shell .activity-toolbar button { min-height: 44px; }
+  .signed-in-shell .device-check-panel > label { flex: 1 1 100%; min-width: 0; }
+  .signed-in-shell .device-check-panel select { width: 100%; }
+  .signed-in-shell .preference-actions { flex-wrap: wrap; }
+  .signed-in-shell .preference-actions > button { min-height: 44px; }
+  .signed-in-shell .private-chat { width: 100%; }
+  .signed-in-shell .private-thread-heading { flex-wrap: wrap; }
+  .signed-in-shell .private-thread-heading > div { min-width: 0; }
+  .signed-in-shell .private-composer textarea { font-size: 16px; }
+  .signed-in-shell .private-message-bubble { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .signed-in-shell .workspace-navigation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@supports (padding: max(0px)) {
+  @media (max-width: 700px) {
+    .signed-in-shell { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+  }
+}
+
+/* Mobile workspace overhaul, isolated from call transport and media capture. */
+@media(max-width:700px) {
+  .signed-in-shell { width: calc(100% - 24px); margin-bottom: max(20px, env(safe-area-inset-bottom, 0px)); }
+  .signed-in-shell h1,.signed-in-shell h2,.signed-in-shell h3 { overflow-wrap: anywhere; }
+  .signed-in-shell button { min-height: 44px; }
+  .signed-in-shell summary { min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
+  .signed-in-shell input:not([type=range]):not([type=checkbox]):not([type=radio]),
+  .signed-in-shell select { min-height: 44px; }
+  .signed-in-shell textarea { min-height: 88px; resize: vertical; }
+  .signed-in-shell .account-bar { padding: 12px 0; }
+  .signed-in-shell .account-identity strong { font-size: 16px; }
+  .signed-in-shell .account-identity span { font-size: 13px; }
+  .signed-in-shell .compact-reminder { align-items: flex-start; flex-wrap: wrap; gap: 10px; padding: 12px; line-height: 1.5; }
+  .signed-in-shell .compact-reminder .account-logout { margin-left: 0; white-space: normal; }
+  .signed-in-shell .social-notice { gap: 10px; padding: 12px; align-items: flex-start; overflow-wrap: anywhere; }
+  .signed-in-shell .social-notice > button { flex-shrink: 0; }
+  .signed-in-shell .friends-panel,.signed-in-shell .saved-rooms { margin: 12px 0; padding: 16px; border-radius: 16px; }
+  .signed-in-shell .friend-row { gap: 10px; padding: 12px 0; border-bottom: 1px solid #ffffff12; }
+  .signed-in-shell .friend-row > span:not(.private-avatar) { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+  .signed-in-shell .friends-add form { align-items: stretch; }
+  .signed-in-shell .friends-add input { flex: 1 1 180px; width: 100%; min-width: 0; }
+  .signed-in-shell .profile-settings { padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .signed-in-shell .profile-settings form { align-items: stretch; }
+  .signed-in-shell .profile-settings form > input { flex: 1 1 180px; min-width: 0; }
+  .signed-in-shell .saved-room-grid,.signed-in-shell .group-list { grid-template-columns: minmax(0,1fr); }
+  .signed-in-shell .saved-rooms label { flex-basis: 100%; }
+  .signed-in-shell .saved-rooms .room-actions { gap: 8px; }
+  .signed-in-shell .groups-panel,.signed-in-shell .spaces { padding: 0; gap: 14px; }
+  .signed-in-shell .group-create { flex-direction: column; align-items: stretch; }
+  .signed-in-shell .group-list li { flex-wrap: wrap; }
+  .signed-in-shell .group-list li span { min-width: 0; overflow-wrap: anywhere; }
+  .signed-in-shell .group-call-controls { gap: 6px; }
+  .signed-in-shell .group-call-controls button { flex: 1 1 115px; margin: 0; }
+  .signed-in-shell .space-cover h2 { font-size: 26px; }
+  .signed-in-shell .space-cover > div { padding: 20px; }
+  .signed-in-shell .spaces-layout { gap: 14px; }
+  .signed-in-shell .space-tabs { padding: 4px 0 8px; gap: 8px; overscroll-behavior-x: contain; }
+  .signed-in-shell .space-tabs button { min-height: 44px; }
+  .signed-in-shell .private-chat { border-radius: 16px; height: min(800px, calc(var(--ourcall-visible-height,100vh) - 140px)); min-height: min(420px, calc(var(--ourcall-visible-height,100vh) - 80px)); }
+  .signed-in-shell .private-thread,.signed-in-shell .private-sidebar { min-height: 0; }
+  .signed-in-shell .private-feed { min-height: 0; padding: 14px 12px; overscroll-behavior-y: contain; }
+  .signed-in-shell .private-thread-heading { min-height: 64px; padding: 12px; gap: 8px; flex-shrink: 0; }
+  .signed-in-shell .private-thread-heading h2 { font-size: 17px; }
+  .signed-in-shell .private-composer { flex-shrink: 0; padding: 10px 10px max(10px,env(safe-area-inset-bottom,0px)); }
+  .signed-in-shell .private-composer textarea { min-height: 44px; max-height: 120px; }
+  .signed-in-shell .private-composer-row { gap: 6px; }
+  .signed-in-shell .private-message-bubble { max-width: 94%; }
+  .signed-in-shell .message-tools > button,.signed-in-shell .message-reply-button { min-height: 44px; }
+  .signed-in-shell .message-action-panel { max-width: 100%; }
+  .signed-in-shell .cinema-call.call-app { padding: 12px; gap: 10px; }
+  .signed-in-shell .cinema-call .call-header { flex-wrap: wrap; align-items: center; gap: 10px; }
+  .signed-in-shell .cinema-call .call-header-meta { flex-wrap: wrap; gap: 8px; }
+  .signed-in-shell .cinema-call .call-expand-button { font-size: 12px; min-height: 44px; padding: 10px 12px; }
+  .signed-in-shell .cinema-call .call-workspace { height: clamp(280px, 52vh, 560px); height: clamp(280px, calc(var(--ourcall-visible-height,100vh) * .52),560px); min-height: 280px; }
+  .signed-in-shell .cinema-call:not(.is-expanded):not(:fullscreen):has(.call-stage.focus-welcome) .call-workspace { height: 240px; min-height: 240px; }
+  .signed-in-shell .cinema-call .call-stage.focus-welcome .stage-welcome { padding: 24px 110px 24px 20px; max-width: none; }
+  .signed-in-shell .cinema-call .call-stage.focus-welcome .stage-welcome h2 { font-size: 24px; line-height: 1.2; }
+  .signed-in-shell .cinema-call .call-stage.focus-welcome .stage-welcome p { font-size: 14px; }
+  .signed-in-shell .cinema-call .control-button { width: 56px; min-height: 56px; }
+  .signed-in-shell .cinema-call .control-label { font-size: 11px; }
+  .signed-in-shell .cinema-call .call-controls { gap: 8px; }
+  .signed-in-shell .cinema-call .call-dock { position: relative; padding: 10px; bottom: auto; }
+  .signed-in-shell .cinema-call .call-view-picker button { min-height: 44px; }
+  .signed-in-shell .watch-manager,.signed-in-shell .music-manager { padding: 14px; }
+  .signed-in-shell .watch-controls { flex-wrap: wrap; gap: 8px; }
+  .signed-in-shell .watch-controls button { min-height: 44px; }
+  .signed-in-shell .watch-controls input[type=range] { min-width: 100px; }
+  .signed-in-shell .cinema-call.is-expanded,.signed-in-shell .cinema-call:fullscreen { height: var(--ourcall-visible-height,100vh); padding: max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px)); }
+  .signed-in-shell .cinema-call.is-expanded .call-workspace,.signed-in-shell .cinema-call:fullscreen .call-workspace { height: auto; min-height: 160px; }
+  .install-app-row,.install-app-update { gap: 10px; }
+  .install-app button { min-height: 44px; }
+  .friend-call-overlay { padding: max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px)); align-items: center; }
+  .friend-call-card { width: min(460px,100%); max-height: calc(var(--ourcall-visible-height,100vh) - 32px); overflow-y: auto; padding: 20px; overscroll-behavior: contain; }
+  .friend-call-card button { min-height: 44px; }
+}
+@media(max-width:360px) {
+  .signed-in-shell .cinema-call .call-stage.focus-welcome .stage-welcome { padding: 20px; padding-top: 85px; }
+  .signed-in-shell .cinema-call .call-stage.focus-welcome .stage-welcome h2 { font-size: 22px; }
+  .signed-in-shell .cinema-call .call-stage.focus-welcome .stage-welcome p { display: none; }
+}
+@media(max-width:700px) and (max-height:550px) and (orientation:landscape) {
+  .signed-in-shell .cinema-call .call-workspace { height: 220px; min-height: 180px; }
+  .signed-in-shell .private-chat { height: max(240px,calc(var(--ourcall-visible-height,100vh) - 90px)); min-height: 240px; }
+  .signed-in-shell .cinema-call .control-button { min-height: 44px; width: 50px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .signed-in-shell button { transition: none; }
+}
+
+/* A dedicated preview rail keeps cameras away from the shared screen and controls. */
+.signed-in-shell .cinema-call .call-stage {
+  display: grid!important;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-rows: minmax(160px,1fr);
+  grid-auto-rows: 100px;
+  gap: 10px;
+  padding: 0;
+  overflow: auto;
+}
+.signed-in-shell .cinema-call .call-stage .remote-call { display: contents; }
+.signed-in-shell .cinema-call .call-stage > .camera-panel,
+.signed-in-shell .cinema-call .call-stage > .screen-panel,
+.signed-in-shell .cinema-call .call-stage .remote-call .camera-panel,
+.signed-in-shell .cinema-call .call-stage .remote-call .screen-panel,
+.signed-in-shell .cinema-call .call-stage .watch-video-panel {
+  position: relative!important;
+  inset: auto!important;
+  width: 100%!important;
+  height: 100%!important;
+  max-height: none;
+  min-width: 0;
+  min-height: 0;
+  grid-column: auto;
+  grid-row: auto;
+  z-index: 1;
+  border-radius: 12px;
+}
+.signed-in-shell .cinema-call .call-stage.focus-peer .remote-call .camera-panel,
+.signed-in-shell .cinema-call .call-stage.focus-self > .local-participant,
+.signed-in-shell .cinema-call .call-stage.focus-remote-screen .remote-call .screen-panel,
+.signed-in-shell .cinema-call .call-stage.focus-local-screen > .local-presentation,
+.signed-in-shell .cinema-call .call-stage .watch-video-panel.is-main,
+.signed-in-shell .cinema-call .call-stage > .stage-welcome {
+  position: relative!important;
+  inset: auto!important;
+  grid-column: 1/-1;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+}
+.signed-in-shell .cinema-call .call-stage .preview-drag { display: none; }
+.signed-in-shell .cinema-call .call-stage .incoming-controls { display: none; }
+.signed-in-shell .cinema-call .call-stage.focus-peer .camera-panel .incoming-controls,
+.signed-in-shell .cinema-call .call-stage.focus-remote-screen .screen-panel .incoming-controls {
+  display: flex;
+  position: absolute;
+  top: 8px;
+  bottom: auto;
+  left: 8px;
+  right: auto;
+  max-width: calc(100% - 16px);
+  z-index: 8;
+  padding: 6px;
+  gap: 6px;
+  background: #111722ee;
+  border: 1px solid #ffffff25;
+  border-radius: 12px;
+}
+.signed-in-shell .cinema-call .incoming-controls button { min-height: 44px; padding: 8px 12px; }
+.signed-in-shell .cinema-call .call-stage .view-focus-button { min-height: 36px; font-size: 11px; top: 6px; right: 6px; }
+.signed-in-shell .cinema-call .call-stage.focus-peer .remote-call .camera-panel > .view-focus-button,
+.signed-in-shell .cinema-call .call-stage.focus-remote-screen .remote-call .screen-panel > .view-focus-button,
+.signed-in-shell .cinema-call .call-stage.focus-self > .local-participant > .view-focus-button,
+.signed-in-shell .cinema-call .call-stage.focus-local-screen > .local-presentation > .view-focus-button { display: none; }
+.signed-in-shell .cinema-call .call-stage .stage-welcome { padding: 24px!important; max-width: none; }
+@media(max-width:700px) {
+  .signed-in-shell .cinema-call .call-stage { grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: 100px; gap: 8px; }
+  .signed-in-shell .cinema-call .call-workspace { height: clamp(360px,65vh,680px); height: clamp(360px,calc(var(--ourcall-visible-height,100vh) * .65),680px); min-height: 360px; }
+  .signed-in-shell .cinema-call:not(.is-expanded):not(:fullscreen):has(.call-stage.focus-welcome) .call-workspace { height: 320px; min-height: 320px; }
+  .signed-in-shell .cinema-call .call-stage .participant-caption { font-size: 12px; padding: 6px 8px; }
+  .signed-in-shell .cinema-call .call-stage .view-focus-button { min-height: 44px; font-size: 12px; }
+  .signed-in-shell .cinema-call .incoming-controls .quality-control { display: none; }
+  .signed-in-shell .cinema-call .incoming-controls .pip-button { font-size: 12px; }
+  .signed-in-shell .cinema-call .call-stage.focus-peer .camera-panel .incoming-controls,
+  .signed-in-shell .cinema-call .call-stage.focus-remote-screen .screen-panel .incoming-controls { flex-wrap: wrap; }
+  .signed-in-shell .cinema-call.is-expanded .call-workspace,.signed-in-shell .cinema-call:fullscreen .call-workspace { min-height: 260px; height: auto; }
+}
+@media(max-height:550px) and (orientation:landscape) {
+  .signed-in-shell .cinema-call .call-stage { grid-template-columns: repeat(4,minmax(0,1fr)); grid-auto-rows: 80px; }
+  .signed-in-shell .cinema-call .call-workspace { height: 320px; min-height: 260px; }
+}
+.signed-in-shell .cinema-call .call-stage .remote-call > .media-layout { display: contents; }
+.signed-in-shell .cinema-call .call-stage .remote-call > .media-status { display: none; }
+/* Native video fullscreen has no preview rail. */
+.signed-in-shell .cinema-call .media-frame:fullscreen { width:100vw; height:100vh; height:100dvh; }
+
+.signed-in-shell .cinema-call .remote-call > .video-quality-settings { grid-column:1/-1; grid-row:auto; padding:12px; background:#171824; border-radius:12px; }
+.video-quality-settings summary { cursor:pointer; min-height:44px; }
+.video-quality-settings label { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:8px 0; }
+.video-quality-settings select { min-height:44px; font-size:16px; max-width:100%; }
+.video-quality-settings p { font-size:13px; overflow-wrap:anywhere; }
+
+.video-quality-settings {max-height:100%;overflow:auto;}
+.video-quality-settings[open] {grid-row: auto / span 3 !important;}
+
+/* Room studio: diagnostics live outside the media grid. */
+.room-layout-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0;}
+.room-layout-toolbar button {min-height:48px;padding:12px 18px;border-radius:14px;}
+.room-layout-toolbar button[aria-pressed="true"] {background:#7050bf;border-color:#b59afa;color:white;}
+.room-layout-toolbar span {font-size:13px;color:#b6b5ca;}
+.room-tools-host:empty {display:none;}
+.room-tools-host {margin:12px 0;}
+.room-tools-host .video-quality-settings {max-height:none;overflow:visible;padding:16px;border:1px solid #ffffff25;border-radius:16px;background:#171824;}
+.signed-in-shell .cinema-call .call-workspace {height:auto!important;min-height:0!important;align-items:stretch;}
+.signed-in-shell .cinema-call .call-stage {height:auto!important;min-height:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(360px, min(62vh,640px))!important;grid-auto-rows:180px!important;overflow:visible;gap:14px;}
+.signed-in-shell .cinema-call .call-stage.room-duo {grid-template-rows:minmax(420px,65vh)!important;}
+.signed-in-shell .cinema-call .call-stage.room-duo > .local-participant,
+.signed-in-shell .cinema-call .call-stage.room-duo .remote-call .camera-panel {grid-column:auto!important;grid-row:1!important;min-height:0!important;}
+.signed-in-shell .cinema-call .call-stage.room-duo .incoming-controls {display:none;}
+.signed-in-shell .cinema-call .call-stage.room-duo .view-focus-button {display:none;}
+@media(max-width:700px) {
+ .signed-in-shell .cinema-call .call-stage {grid-template-rows:minmax(260px,48vh)!important;grid-auto-rows:150px!important;gap:10px;}
+ .signed-in-shell .cinema-call .call-stage.room-duo {grid-template-columns:1fr!important;grid-template-rows:280px 280px!important;}
+ .signed-in-shell .cinema-call .call-stage.room-duo > .local-participant {grid-row:2!important;}
+ .signed-in-shell .cinema-call .call-stage.room-duo .remote-call .camera-panel {grid-row:1!important;}
+ .room-layout-toolbar button {flex:1;}
+ .room-layout-toolbar span {flex-basis:100%;}
+}
+@media(max-height:550px) and (orientation:landscape) {
+ .signed-in-shell .cinema-call .call-stage {grid-template-rows:minmax(220px,65vh)!important;grid-auto-rows:140px!important;}
+ .signed-in-shell .cinema-call .call-stage.room-duo {grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(240px,70vh)!important;}
+ .signed-in-shell .cinema-call .call-stage.room-duo > .local-participant {grid-row:1!important;}
+}

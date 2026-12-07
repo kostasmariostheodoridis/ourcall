@@ -1,0 +1,1 @@
+export function initialDevices(){try{const value=JSON.parse(localStorage.getItem('ourcall.devices')||'{}');return {microphone:typeof value.microphone==='string'?value.microphone:'',camera:typeof value.camera==='string'?value.camera:''}}catch{return {microphone:'',camera:''}}}
