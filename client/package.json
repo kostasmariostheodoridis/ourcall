@@ -1,7 +1,7 @@
 {
-  "name": "client",
+  "name": "ourcall-client",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -32,5 +32,7 @@
     "engine.io-client": {
       "ws": "8.23.1"
     }
-  }
+  },
+  "author": "Konstantinos Theodoridis",
+  "license": "UNLICENSED"
 }

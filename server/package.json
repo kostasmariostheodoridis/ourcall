@@ -1,5 +1,5 @@
 {
-  "name": "server",
+  "name": "ourcall-server",
   "version": "1.0.0",
   "description": "OurCall calls and private messaging server",
   "main": "index.js",
@@ -10,8 +10,8 @@
     "test": "node --test"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Konstantinos Theodoridis",
+  "license": "UNLICENSED",
   "type": "module",
   "dependencies": {
     "express": "^5.2.1",
@@ -39,5 +39,6 @@
   },
   "devDependencies": {
     "socket.io-client": "4.8.4"
-  }
+  },
+  "private": true
 }
